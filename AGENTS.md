@@ -12,6 +12,8 @@ Rules: use the `pf-rules` skill (`.agents/skills/pf-rules/`, cached lookups via 
 
 When you state something about the character (a feat is missing, a number is wrong), check it in Roll20 first and count every source (racial and class bonus feats included).
 
+For Mod (API) scripts and other Roll20 Pro features, read `roll20/PRO.md` first. Pro follows the game creator's subscription, so Sturla's Pro doesn't enable Mod scripts in Ruthol.
+
 ## Rules
 
 - No writes to Roll20 without Sturla's go-ahead for that change; show `python3 roll20/sync.py diff` first.

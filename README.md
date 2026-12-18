@@ -7,6 +7,7 @@ Character material for Caladrel Ecthëlion, an elf conjurer (Pathfinder 1e).
 | `caladrel-ecthelion.md` | Full character sheet in plain markdown (source of truth) |
 | `roll20/` | Mirror of the Roll20 sheet as YAML, with pull/diff/push (`roll20/README.md`) and an open-items checklist |
 | `roll20/AUDIT.md` | Rules audit of race, traits, feats, class features and sheet maths, with quoted sources |
+| `roll20/PRO.md` | What Roll20 Pro allows (Mod scripts, limits, sheet names), with links to the official docs |
 | `tools/srd.py` | Cached rules lookup on d20pfsrd and Archives of Nethys (`pf-rules` skill) |
 | `site/` | The online sheet, served at <https://caladrel.sturlabragason.online> |
 | `site/caladrel-ecthelion.pdf` | Printable copy of the online sheet (A4) |
