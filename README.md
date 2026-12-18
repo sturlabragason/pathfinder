@@ -6,7 +6,7 @@ Character material for Caladrel Ecthëlion, an elf conjurer (Pathfinder 1e).
 |---|---|
 | `roll20/caladrel-ecthelion.yaml` | **The master sheet, local copy.** Roll20 is the source of truth; `roll20/sync.py` pulls and pushes it |
 | `caladrel-ecthelion.md` | The sheet in plain markdown, for reading |
-| `site/data/summons.js` | The summon deck: data for the Summons page and for `roll20/summons.py` (Roll20 macros) |
+| `site/data/summons.js` | The summon deck: data for the Summons page and for `roll20/buttons.py` (Roll20 macros) |
 | `roll20/` | Mirror of the Roll20 sheet as YAML, with pull/diff/push (`roll20/README.md`) and an open-items checklist |
 | `roll20/AUDIT.md` | Rules audit of race, traits, feats, class features and sheet maths, with quoted sources |
 | `roll20/PRO.md` | What Roll20 Pro allows (Mod scripts, limits, sheet names), with links to the official docs |

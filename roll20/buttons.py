@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Roll20 summon deck: character abilities built from site/data/summons.js.
+"""Roll20 buttons: the summon deck (site/data/summons.js), the prepared spells (the sheet copy) and Defend.
 
-  summons.py               show every macro (offline)
-  summons.py diff          compare with the abilities in Roll20
-  summons.py push --apply  create or update them, then read them back
+  buttons.py               show every macro (offline)
+  buttons.py diff          compare with the abilities in Roll20
+  buttons.py push --apply  create or update them, then read them back
 
-Writes only `Summon` (a token action: the menu) and `sm-*` abilities. Never deletes.
+Writes only the token actions `Summon`, `Spells` and `Defend`, and the `sm-*` abilities. Never deletes.
+After changing prepared spells in Roll20: `sync.py pull`, then `buttons.py push --apply`.
 """
 import json
 import os
@@ -15,6 +16,7 @@ import sys
 import sync
 
 DATA = os.path.join(sync.HERE, "..", "site", "data", "summons.js")
+TOKEN = ("Summon", "Spells", "Defend")
 ROMAN = ["", "I", "II", "III", "IV"]
 WHISPER = '/w "@{character_name}" &{template:default} '
 LOAD = "if (!ch.abilities.length) { ch.abilities.fetch(ch.abilities); await new Promise(r => setTimeout(r, 4000)); }"
@@ -33,6 +35,29 @@ def button(label, name):
     return f"[{label}](~@{{character_id}}|{name})"
 
 
+def spells():
+    """Menu of the prepared spells in the sheet copy; each button is the sheet's own Cast button."""
+    lists = sync.load_yaml()["lists"]
+    rows = []
+    for lvl in range(10):
+        ready = [r for r in lists.get(f"spell-{lvl}", []) if int(r.get("spellprepared") or 0)]
+        if ready:
+            rows.append((f"Level {lvl}" if lvl else "Cantrips", " ".join(
+                button(r["spellname"].replace(" Iv", " IV").replace(" Iii", " III").replace(" Ii", " II")
+                       + (f" x{r['spellprepared']}" if int(r["spellprepared"]) > 1 else ""),
+                       f"repeating_spell-{lvl}_{r['_id']}_roll_spell") for r in ready)))
+    return WHISPER + template("Prepared spells", rows)
+
+
+def defend():
+    """Casting defensively with the Ruthol DC (see caster1_concentration_notes in the sheet copy)."""
+    dc = ("[[15+2*?{Spell level|1|2|3|4|0}+{?{Highest attack bonus (BAB) among enemies next to you|10}-10,0}kh1"
+          "+2*(?{How many enemies threaten you?|1}-1)]]")
+    return "@{whispertype} &{template:default} " + template("Cast defensively", [
+        ("Concentration", "[[1d20+@{caster1_concentration}+4[Combat Casting]]]"), ("Needs", dc),
+        ("If it fails", "the spell is lost")])
+
+
 def macros():
     cards = deck()
     # Summoner's Charm adds half the wizard level; Extend Spell does not double that part.
@@ -46,6 +71,7 @@ def macros():
         rows.append((f"Monster {ROMAN[lvl]}", " ".join(
             button(c["name"] + ("*" if c.get("alt") else ""), f"sm-{c['id']}") for c in cards if c["level"] == lvl)))
     rows.append(("*", "ask the GM first"))
+    out["Spells"], out["Defend"] = spells(), defend()
     out["Summon"] = WHISPER + template("Summon deck", rows)
     for c in cards:
         name, cel = f"sm-{c['id']}", c.get("celestial")
@@ -87,7 +113,7 @@ def live():
 
 
 def changes(want, have):
-    return {n: a for n, a in want.items() if have.get(n) != {"action": a, "token": n == "Summon"}}
+    return {n: a for n, a in want.items() if have.get(n) != {"action": a, "token": n in TOKEN}}
 
 
 def main(args):
@@ -105,14 +131,14 @@ def main(args):
     if args == ["diff"] or not todo:
         return
     sync.run_in_game(LOAD + f" const todo = {json.dumps(todo)}; for (const [name, action] of Object.entries(todo)) {{"
-                     " const v = {name, action, istokenaction: name === 'Summon'};"
+                     f" const v = {{name, action, istokenaction: {json.dumps(TOKEN)}.includes(name)}};"
                      " const a = ch.abilities.models.find(m => m.get('name') === name);"
                      " a ? a.save(v) : ch.abilities.create(v); }"
                      " await new Promise(r => setTimeout(r, 4000)); return JSON.stringify({});")
     left = changes(want, live())
     if left:
         sys.exit(f"not saved: {', '.join(left)}")
-    print("Saved. Reload the Roll20 page and run `summons.py diff` to confirm.")
+    print("Saved. Reload the Roll20 page and run `buttons.py diff` to confirm.")
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-// Summon deck: read by sheet.js (Summons page) and roll20/summons.py (Roll20 macros). Edit here.
+// Summon deck: read by sheet.js (Summons page) and roll20/buttons.py (Roll20 macros). Edit here.
 // Numbers include Augment Summoning (+4 Str, +4 Con) and the celestial template; `alt` needs GM approval.
 window.SUMMONS = [
  {
