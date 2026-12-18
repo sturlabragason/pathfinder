@@ -284,7 +284,11 @@
   const ROMAN = ["", "I", "II", "III", "IV"];
   const LEVELS = [1, 2, 3, 4];
   const CL = S.caster_level ?? 7;
-  $("#summon-rounds").textContent = CL + Math.floor(CL / 2);
+  const charm = Math.floor(CL / 2); // Extend Spell does not double Summoner's Charm
+  $("#summon-rounds").textContent = CL + charm;
+  $("#summon-pentacles").textContent = CL + 2 + charm;
+  $("#summon-rod").textContent = 2 * CL + charm;
+  $("#summon-both").textContent = 2 * (CL + 2) + charm;
   const summonCard = (c, spell) => {
     const cel = c.celestial, tough = cel && cel.hd >= 5;
     const number = ["1", "1d3"][spell - c.level] ?? "1d4+1";

@@ -35,7 +35,12 @@ def button(label, name):
 
 def macros():
     cards = deck()
-    rows = [("Lasts", "[[@{caster1_level}+floor(@{caster1_level}/2)]] rounds")]
+    # Summoner's Charm adds half the wizard level; Extend Spell does not double that part.
+    cl, charm = "@{caster1_level}", "floor(@{class1_level}/2)"
+    rows = [("Lasts", f"[[{cl}+{charm}]] rounds, Summoner's Charm included"),
+            ("Master of Pentacles", f"[[{cl}+2+{charm}]] rounds (1/day)"),
+            ("Extend rod", f"[[2*{cl}+{charm}]] rounds (Monster I-III, 3/day)"),
+            ("Both", f"[[2*({cl}+2)+{charm}]] rounds (Monster I-III)")]
     out = {}
     for lvl in sorted({c["level"] for c in cards}):
         rows.append((f"Monster {ROMAN[lvl]}", " ".join(
