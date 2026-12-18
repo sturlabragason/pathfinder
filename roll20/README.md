@@ -12,12 +12,12 @@ python3 roll20/sync.py check         # offline: totals, spell DCs, uses per day 
 python3 roll20/sync.py site          # offline: rewrite site/data/sheet.js from the YAML (pull, push --apply and recalc do it too)
 ```
 
-Token buttons: the summon deck (12 creatures, data in `site/data/summons.js`), the prepared spells and Defend. Run them again after changing prepared spells:
+Token buttons: the summon deck (12 creatures, data in `site/data/summons.js`), a spell menu per level with live prepared counts, Defend, and the sheet rolls. Run them again after adding a spell:
 
 ```bash
 python3 roll20/buttons.py               # offline: show the macros
 python3 roll20/buttons.py diff          # compare with Roll20
-python3 roll20/buttons.py push --apply  # write `Summon`, `Spells`, `Defend` and the `sm-*` abilities
+python3 roll20/buttons.py push --apply  # write the token buttons and the `sm-*` and `sp-*` abilities
 ```
 
 - `fields` are sheet attributes, `lists` are the repeating sections (feats, gear, `spell-0` to `spell-4`, abilities, attacks, buff...). Each list item is one row, keyed by `_id`.

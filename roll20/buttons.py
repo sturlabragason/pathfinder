@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Roll20 buttons: the summon deck (site/data/summons.js), the prepared spells (the sheet copy) and Defend.
+"""Roll20 buttons: the summon deck (site/data/summons.js), the spells (the sheet copy), Defend and the sheet's own rolls.
 
   buttons.py               show every macro (offline)
   buttons.py diff          compare with the abilities in Roll20
   buttons.py push --apply  create or update them, then read them back
 
-Writes only the token actions `Summon`, `Spells` and `Defend`, and the `sm-*` abilities. Never deletes.
-After changing prepared spells in Roll20: `sync.py pull`, then `buttons.py push --apply`.
+Writes only the token actions in TOKEN and the `sm-*` and `sp-*` abilities. Never deletes.
+Prepared counts are read live. After adding a spell in Roll20: `sync.py pull`, then `buttons.py push --apply`.
 """
 import json
 import os
@@ -16,7 +16,10 @@ import sys
 import sync
 
 DATA = os.path.join(sync.HERE, "..", "site", "data", "summons.js")
-TOKEN = ("Summon", "Spells", "Defend")
+# Token button -> the sheet's own roll. Roll20 wants the name without the `roll_` prefix of the sheet's HTML.
+SHEET_ROLLS = {"Init": "initiative", "Conc": "caster1_concentration_roll", "Fort": "fortitude", "Ref": "reflex",
+               "Will": "will", "Perc": "perception", "Shift": "repeating_abilities_-NFrI4LlyYpF8Xc-UJ8Z_ability"}
+TOKEN = ("Summon", "Spells", "Defend", *SHEET_ROLLS)
 ROMAN = ["", "I", "II", "III", "IV"]
 WHISPER = '/w "@{character_name}" &{template:default} '
 LOAD = "if (!ch.abilities.length) { ch.abilities.fetch(ch.abilities); await new Promise(r => setTimeout(r, 4000)); }"
@@ -36,17 +39,23 @@ def button(label, name):
 
 
 def spells():
-    """Menu of the prepared spells in the sheet copy; each button is the sheet's own Cast button."""
-    lists = sync.load_yaml()["lists"]
-    rows = []
+    """`Spells` opens one menu per level. Each lists every spell in the book with its live prepared count."""
+    out, levels = {}, []
     for lvl in range(10):
-        ready = [r for r in lists.get(f"spell-{lvl}", []) if int(r.get("spellprepared") or 0)]
-        if ready:
-            rows.append((f"Level {lvl}" if lvl else "Cantrips", " ".join(
-                button(r["spellname"].replace(" Iv", " IV").replace(" Iii", " III").replace(" Ii", " II")
-                       + (f" x{r['spellprepared']}" if int(r["spellprepared"]) > 1 else ""),
-                       f"repeating_spell-{lvl}_{r['_id']}_spell") for r in ready)))
-    return WHISPER + template("Prepared spells", rows)
+        known = sync.load_yaml()["lists"].get(f"spell-{lvl}", [])
+        if not known:
+            continue
+        title = f"Level {lvl}" if lvl else "Cantrips"
+        levels.append(button(title, f"sp-{lvl}"))
+        out[f"sp-{lvl}"] = WHISPER + template(title, [
+            ("Prepared", " ".join(
+                button(re.sub(r" I[iv]+$", lambda m: m.group().upper(), r["spellname"])
+                       + f" (@{{repeating_spell-{lvl}_{r['_id']}_spellprepared}})",
+                       f"repeating_spell-{lvl}_{r['_id']}_spell")
+                for r in sorted(known, key=lambda r: r["spellname"]))),
+            ("Menu", button("Back to levels", "Spells"))])
+    out["Spells"] = WHISPER + template("Spells", [("Level", " ".join(levels))])
+    return out
 
 
 def defend():
@@ -71,7 +80,8 @@ def macros():
         rows.append((f"Monster {ROMAN[lvl]}", " ".join(
             button(c["name"] + ("*" if c.get("alt") else ""), f"sm-{c['id']}") for c in cards if c["level"] == lvl)))
     rows.append(("*", "ask the GM first"))
-    out["Spells"], out["Defend"] = spells(), defend()
+    out.update({n: f"%{{selected|{target}}}" for n, target in SHEET_ROLLS.items()})
+    out.update(spells(), Defend=defend())
     out["Summon"] = WHISPER + template("Summon deck", rows)
     for c in cards:
         name, cel = f"sm-{c['id']}", c.get("celestial")
