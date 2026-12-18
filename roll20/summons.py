@@ -110,7 +110,9 @@ def main(args):
                      " a ? a.save(v) : ch.abilities.create(v); }"
                      " await new Promise(r => setTimeout(r, 4000)); return JSON.stringify({});")
     left = changes(want, live())
-    sys.exit(f"not saved: {', '.join(left)}" if left else "Saved. Reload the Roll20 page and run `summons.py diff` to confirm.")
+    if left:
+        sys.exit(f"not saved: {', '.join(left)}")
+    print("Saved. Reload the Roll20 page and run `summons.py diff` to confirm.")
 
 
 if __name__ == "__main__":
