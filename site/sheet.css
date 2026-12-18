@@ -6,7 +6,8 @@
 .namebox { gap: 12px; }
 .namebox .scroll { flex: 1; min-width: 0; }
 .avatar { flex: none; display: block; }
-.avatar img { display: block; width: clamp(64px, 18vw, 96px); height: auto; border: 1.5px solid var(--ink); border-radius: 4px; }
+.avatar img { display: block; width: clamp(64px, 18vw, 96px); height: auto; border: var(--stroke) solid var(--ink); border-radius: var(--r-box); }
+@supports (corner-shape: scoop) { .avatar img { corner-shape: scoop; border-radius: 14px; } }
 @media (min-width: 720px) {
   .masthead { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); align-items: center; gap: 18px; }
   dl.bio:not(.looks) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
