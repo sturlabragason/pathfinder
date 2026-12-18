@@ -65,4 +65,6 @@ Modelled on the 5e spell sheet:
 
 ## Imagery
 
-- `site/caladrel-720.jpg` is a resized copy of `caladrel.jpg`, Sturla's own portrait of the character. It is the only raster on the sheet. The legacy pages in `site/homebrewery/` are not part of this system.
+- `site/caladrel-720.jpg` is a resized copy of `caladrel.jpg`, Sturla's own portrait of the character, shown on the Backstory page.
+- `site/caladrel-avatar-256.jpg` is a head-and-shoulders crop of `site/caladrel-avatar.jpg` (the full-size original, 2688×1512). It sits left of the name in the masthead and links to the full-size file.
+- These are the only rasters on the sheet. The legacy pages in `site/homebrewery/` are not part of this system.

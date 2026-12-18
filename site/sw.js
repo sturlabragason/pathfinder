@@ -17,7 +17,7 @@ async function precache() {
     const text = await res.clone().text();
     for (const m of text.matchAll(re)) {
       const u = new URL(m[1], new URL(path, self.location.href));
-      if (u.origin === self.location.origin && !u.pathname.endsWith(".pdf")) urls.add(u.href);
+      if (u.origin === self.location.origin && !/\.pdf$|\/caladrel-avatar\.jpg$/.test(u.pathname)) urls.add(u.href);
     }
     return text;
   };

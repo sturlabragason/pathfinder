@@ -3,6 +3,10 @@
 /* ---------- masthead ---------- */
 .masthead { display: grid; gap: 12px; }
 .masthead .name { font-size: clamp(1.6rem, 6vw, 2.25rem); }
+.namebox { gap: 12px; }
+.namebox .scroll { flex: 1; min-width: 0; }
+.avatar { flex: none; display: block; }
+.avatar img { display: block; width: clamp(64px, 18vw, 96px); height: auto; border: 1.5px solid var(--ink); border-radius: 4px; }
 @media (min-width: 720px) {
   .masthead { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); align-items: center; gap: 18px; }
   dl.bio:not(.looks) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
