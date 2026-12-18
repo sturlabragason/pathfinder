@@ -2523,6 +2523,7 @@ lists:
     spelltargets: you
   - _id: -NFtftDJEZteNvW5HsH2
     fromcompendium: Spells:Summon Monster I
+    notes: 'Augment Summoning: +4 Str, +4 Con (+2 to hit and damage, +2 HP per Hit Die). Creature stats: Summon button or caladrel.sturlabragason.online/#summons'
     options-flag: '0'
     rollconcentration: '@{whispertype} &{template:pc} {{name=^{concentration}}} {{type=save}} {{showchar=@{rollshowchar}}} {{charname=@{character_name}}} {{casterclass=@{caster1_class}}} {{level=@{caster1_level}}} {{roll=[[1d20+@{caster1_concentration}[MOD]+@{rollmod_save}[QUERY]]]}} {{shownotes=@{rollnotes_save}}} {{notes=@{caster1_concentration_notes}}}'
     rollcontent: "@{whispertype} &{template:pc}{{name=Summon Monster I}}{{type=spell}}{{showchar=@{rollshowchar}}}{{charname=@{character_name}}}{{nonlethal=[[1[Nonlethal]]]}}{{level=1}}{{school=Conjuration (summoning) [see text]}}{{castingtime=1 round}}{{component=V, S, F/DF (a tiny bag and a small candle)}}{{range=Close (25 ft. + 5 ft./2 levels)}}{{effect=One summoned creature}}{{duration=1 round/level (D) + Summoner’s Charm ([[(floor((@{caster1_level}/2)))]] rounds).}}{{descflag=[[1]]}} {{desc=This spell summons an extraplanar creature (typically an outsider, elemental, or magical beast native to another plane). It appears where you designate and acts immediately, on your turn. It attacks your opponents to the best of its ability. If you can communicate with the creature, you can direct it not to attack, to attack particular enemies, or to perform other actions. The spell conjures one of the creatures from the 1st Level list below. You choose which kind of creature to summon, and you can\
@@ -2659,6 +2660,7 @@ lists:
     spellschool: Transmutation
     spelltargets: Creature touched
   - _id: -NFtbcs01cZtzZ94HBMt
+    notes: 'Damage 2 is the second target. Third target: [[{floor(@{caster1_level}/4),2}kl1]]d6. Each extra target: save DC 2 lower than the first.'
     options-flag: '0'
     rollconcentration: '@{whispertype} &{template:pc} {{name=^{concentration}}} {{type=save}} {{showchar=@{rollshowchar}}} {{charname=@{character_name}}} {{casterclass=@{caster1_class}}} {{level=@{caster1_level}}} {{roll=[[1d20+@{caster1_concentration}[MOD]+@{rollmod_save}[QUERY]]]}} {{shownotes=@{rollnotes_save}}} {{notes=@{caster1_concentration_notes}}}'
     rollcontent: |-
@@ -2682,8 +2684,8 @@ lists:
 
       Each target can attempt a Reflex saving throw for half damage. The Reflex DC to halve the damage of the secondary bolts is 2 lower than the DC to halve the damage of the primary bolt. You may choose secondary targets as you like, but they must all be within 15 feet of the primary target, and no target can be struck more than once. You can choose to affect fewer secondary targets than the maximum.
     spelldisplay: Burning Arc
-    spelldmg: 5d6
-    spelldmg2: 2d6
+    spelldmg: '[[{@{caster1_level},10}kl1]]d6'
+    spelldmg2: '[[{floor(@{caster1_level}/2),5}kl1]]d6'
     spelldmg2flag: '{{damage=1}} {{dmg2flag=1}}'
     spelldmg2type: Fire
     spelldmgflag: '{{damage=1}} {{dmg1flag=1}}'
@@ -2751,7 +2753,7 @@ lists:
       Creatures who fall into the pit take falling damage as normal. The pit’s coarse stone walls have a Climb&nbsp;DC of 25. When the duration of the spell ends, creatures within the hole rise up with the bottom of the pit until they are standing on the surface over the course of a single round.
     spelldescflag: '{{descflag=[[1]]}}'
     spelldisplay: Create Pit
-    spellduration: 1 round/level
+    spellduration: 1 round + 1 round/level
     spelleffect: 10-ft.-by-10-ft. hole, 10 ft. deep/2 levels
     spellmulticasters-flag: 0
     spellname: Create Pit
@@ -2923,7 +2925,7 @@ lists:
       The creature or object touched becomes invisible. If the recipient is a creature carrying gear, that vanishes, too. If you cast the spell on someone else, neither you nor your allies can see the subject, unless you can normally see invisible things or you employ magic to do so.  Items dropped or put down by an invisible creature become visible; items picked up disappear if tucked into the clothing or pouches worn by the creature. Light, however, never becomes invisible, although a source of light can become so (thus, the effect is that of a light with no visible source). Any part of an item that the subject carries but that extends more than 10 feet from it becomes visible.  Of course, the subject is not magically silenced, and certain other conditions can render the recipient detectable (such as swimming in water or stepping in a puddle). If a check is required, a stationary invisible creature has a +40 bonus on its Stealth checks. This bonus is reduced to +20 if the creature is moving. The spell ends if the subject attacks any creature. For purposes of this spell, an attack includes any spell targeting a foe or whose area or effect includes a foe. Exactly who is a foe depends on the invisible character's perceptions. Actions directed at unattended objects do not break the spell. Causing harm indirectly is not an attack. Thus, an invisible being can open doors, talk, eat, climb stairs, summon monsters and have them attack, cut the ropes holding a rope bridge while enemies are on the bridge, remotely trigger traps, open a portcullis to release attack dogs, and so forth. If the subject attacks directly, however, it immediately becomes visible along with all its gear. Spells such as bless that specifically affect allies but not foes are not attacks for this purpose, even when they include foes in their area.  Invisibility can be made permanent (on objects only) with a permanency spell.
     spelldescflag: '{{descflag=[[1]]}}'
     spelldisplay: Invisibility
-    spellduration: 1 round/level (D)
+    spellduration: 1 min./level (D)
     spellmulticasters-flag: 0
     spellname: Invisibility
     spellprepared: '0'
@@ -3158,7 +3160,7 @@ lists:
     spellschool: Conjuration (creation) [earth]
   - _id: -NFtg-EQPPNvEFmcGPYy
     fromcompendium: Spells:Summon Monster II
-    notes: + 1 round/2level
+    notes: 'Augment Summoning: +4 Str, +4 Con (+2 to hit and damage, +2 HP per Hit Die). Creature stats: Summon button or caladrel.sturlabragason.online/#summons'
     options-flag: '0'
     rollconcentration: '@{whispertype} &{template:pc} {{name=^{concentration}}} {{type=save}} {{showchar=@{rollshowchar}}} {{charname=@{character_name}}} {{casterclass=@{caster1_class}}} {{level=@{caster1_level}}} {{roll=[[1d20+@{caster1_concentration}[MOD]+@{rollmod_save}[QUERY]]]}} {{shownotes=@{rollnotes_save}}} {{notes=@{caster1_concentration_notes}}}'
     rollcontent: "@{whispertype} &{template:pc}{{name=Summon Monster Ii}}{{type=spell}}{{showchar=@{rollshowchar}}}{{charname=@{character_name}}}{{nonlethal=[[1[Nonlethal]]]}}{{level=2}}{{school=Conjuration (summoning)}}{{castingtime=1 round}}{{component=V, S, F/DF (a tiny bag and a small candle)}}{{range=Close (25 ft. + 5 ft./2 levels)}}{{effect=Summoned creature(s)}}{{duration=1 round/level (D) + Summoner’s Charm ([[(floor((@{caster1_level}/2)))]] rounds).}}{{descflag=[[1]]}} {{desc=This spell summons an extraplanar creature (typically an outsider, elemental, or magical beast native to another plane) or 1d3 creatures of the same kind from the 1st-level list below. It appears where you designate and acts immediately, on your turn. It attacks your opponents to the best of its ability. If you can communicate with the creature, you can direct it not to attack, to attack particular enemies, or to perform other actions. You choose which kind of creature to summon, and you can choose a different\
@@ -3869,7 +3871,7 @@ lists:
       walls, such as a creature trying to climb out, or rope or other typical aids to climbing, takes 1d6 points of piercing damage each round they are in contact with the walls. For those willing to accept the damage incurred while climbing, the pit's walls have a Climb DC of 20.  When the duration of the spell ends, creatures within the hole rise up with the bottom of the pit until they are standing on the surface over the course of a single round.
     spelldescflag: '{{descflag=[[1]]}}'
     spelldisplay: Spiked Pit
-    spellduration: 1 round/level
+    spellduration: 1 round + 1 round/level
     spelleffect: 10-ft.-by-10-ft. hole, 10 ft. deep/2 levels
     spellmulticasters-flag: 0
     spellname: Spiked Pit
@@ -3946,6 +3948,7 @@ lists:
     spelltargets: One living creature
   - _id: -NFtgWE5obDZpocqVrA5
     fromcompendium: Spells:Summon Monster III
+    notes: 'Augment Summoning: +4 Str, +4 Con (+2 to hit and damage, +2 HP per Hit Die). Creature stats: Summon button or caladrel.sturlabragason.online/#summons'
     options-flag: '0'
     rollconcentration: '@{whispertype} &{template:pc} {{name=^{concentration}}} {{type=save}} {{showchar=@{rollshowchar}}} {{charname=@{character_name}}} {{casterclass=@{caster1_class}}} {{level=@{caster1_level}}} {{roll=[[1d20+@{caster1_concentration}[MOD]+@{rollmod_save}[QUERY]]]}} {{shownotes=@{rollnotes_save}}} {{notes=@{caster1_concentration_notes}}}'
     rollcontent: "@{whispertype} &{template:pc}{{name=Summon Monster Iii}}{{type=spell}}{{showchar=@{rollshowchar}}}{{charname=@{character_name}}}{{nonlethal=[[1[Nonlethal]]]}}{{level=3}}{{school=Conjuration (summoning)}}{{castingtime=1 round + 1 round/2level}}{{component=V, S, F/DF (a tiny bag and a small candle)}}{{range=Close (25 ft. + 5 ft./2 levels)}}{{effect=Summoned creature(s)}}{{duration=1 round/level (D) + Summoner’s Charm ([[(floor((@{caster1_level}/2)))]] rounds).}}{{descflag=[[1]]}} {{desc=This spell summons an extraplanar creature (typically an outsider, elemental, or magical beast native to another plane) from the 3rd-level list or 1d3 creatures of the same kind from the 2nd-level list below, or 1d4+1 creatures of the same kind from the 1st-level list. It appears where you designate and acts immediately, on your turn. It attacks your opponents to the best of its ability. If you can communicate with the creature, you can direct it not to attack, to attack particular enemies,\
@@ -4005,7 +4008,7 @@ lists:
   spell-4:
   - _id: -OE5ZpnjOw6XEkIWiJsc
     fromcompendium: Spells:Summon Monster IV
-    notes: Summoners Charm (Racial Trait)
+    notes: 'Augment Summoning: +4 Str, +4 Con (+2 to hit and damage, +2 HP per Hit Die). Creature stats: Summon button or caladrel.sturlabragason.online/#summons'
     options-flag: '0'
     rollconcentration: '@{whispertype} &{template:pc} {{name=^{concentration}}} {{type=save}} {{showchar=@{rollshowchar}}} {{charname=@{character_name}}} {{casterclass=@{caster1_class}}} {{level=@{caster1_level}}} {{roll=[[1d20+@{caster1_concentration}[MOD]+@{rollmod_save}[QUERY]]]}} {{shownotes=@{rollnotes_save}}} {{notes=@{caster1_concentration_notes}}}'
     rollcontent: "@{whispertype} &{template:pc}{{name=Summon Monster Iv}}{{type=spell}}{{showchar=@{rollshowchar}}}{{charname=@{character_name}}}{{nonlethal=[[1[Nonlethal]]]}}{{level=4}}{{school=Conjuration (summoning)}}{{castingtime=1 round}}{{component=V, S, F/DF (a tiny bag and a small candle)}}{{range=Close (25 ft. + 5 ft./2 levels)}}{{effect=Summoned creature(s)}}{{duration=1 round/level + Summoner’s Charm ([[(floor((@{caster1_level}/2)))]] rounds).}}{{descflag=[[1]]}} {{desc=This spell summons an extraplanar creature (typically an outsider, elemental, or magical beast native to another plane) from the 4th-level list or 1d3 creatures of the same kind from the 3rd-level list below, or 1d4+1 creatures of the same kind from a lower-level list. It appears where you designate and acts immediately, on your turn. It attacks your opponents to the best of its ability. If you can communicate with the creature, you can direct it not to attack, to attack particular enemies, or to perform other\

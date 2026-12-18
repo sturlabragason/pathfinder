@@ -12,6 +12,14 @@ python3 roll20/sync.py check         # offline: totals, spell DCs, uses per day 
 python3 roll20/sync.py site          # offline: rewrite site/data/sheet.js from the YAML (pull, push --apply and recalc do it too)
 ```
 
+Summon deck (12 creatures, data in `site/data/summons.js`):
+
+```bash
+python3 roll20/summons.py               # offline: show the macros
+python3 roll20/summons.py diff          # compare with Roll20
+python3 roll20/summons.py push --apply  # write the `Summon` token action and the `sm-*` abilities
+```
+
 - `fields` are sheet attributes, `lists` are the repeating sections (feats, gear, `spell-0` to `spell-4`, abilities, attacks, buff...). Each list item is one row, keyed by `_id`.
 - Edit inputs (`*_base`, `*_ranks`, `*_misc`, `caster1_level`...), not totals. A push does not run the sheet's calculations; `recalc` does, and rebuilds every spell roll card from its fields.
 - Spell DCs: never type `spelldc`. Set `spelldc_mod` per spell (2 for conjuration: Spell Focus + Greater Spell Focus) and let Recalc compute it.
