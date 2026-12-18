@@ -45,7 +45,7 @@ def spells():
             rows.append((f"Level {lvl}" if lvl else "Cantrips", " ".join(
                 button(r["spellname"].replace(" Iv", " IV").replace(" Iii", " III").replace(" Ii", " II")
                        + (f" x{r['spellprepared']}" if int(r["spellprepared"]) > 1 else ""),
-                       f"repeating_spell-{lvl}_{r['_id']}_roll_spell") for r in ready)))
+                       f"repeating_spell-{lvl}_{r['_id']}_spell") for r in ready)))
     return WHISPER + template("Prepared spells", rows)
 
 
