@@ -18,8 +18,13 @@ import sync
 DATA = os.path.join(sync.HERE, "..", "site", "data", "summons.js")
 # Token button -> the sheet's own roll. Roll20 wants the name without the `roll_` prefix of the sheet's HTML.
 SHEET_ROLLS = {"Init": "initiative", "Conc": "caster1_concentration_roll", "Fort": "fortitude", "Ref": "reflex",
-               "Will": "will", "Perc": "perception", "Shift": "repeating_abilities_-NFrI4LlyYpF8Xc-UJ8Z_ability"}
-TOKEN = ("Summon", "Spells", "Defend", *SHEET_ROLLS)
+               "Perc": "perception", "Shift": "repeating_abilities_-NFrI4LlyYpF8Xc-UJ8Z_ability"}
+# Names ignore case, so `%{selected|will}` would call the Will button itself. This is the sheet's own roll text.
+WILL = ("@{whispertype} &{template:pc} {{name=Will}} {{type=save}} {{showchar=@{rollshowchar}}} "
+        "{{charname=@{character_name}}} {{roll=[[1d20+@{will}[MOD]+(@{saves_condition})[CONDITION]+@{rollmod_save}[QUERY]]]}} "
+        "{{shownotes=@{rollnotes_save}}} {{notes=@{will_notes}}} {{conditionsflag=[[@{saves_condition}]]}} "
+        "{{conditions=@{conditions_display}}}")
+TOKEN = ("Summon", "Spells", "Defend", "Will", *SHEET_ROLLS)
 ROMAN = ["", "I", "II", "III", "IV"]
 WHISPER = '/w "@{character_name}" &{template:default} '
 LOAD = "if (!ch.abilities.length) { ch.abilities.fetch(ch.abilities); await new Promise(r => setTimeout(r, 4000)); }"
@@ -81,7 +86,7 @@ def macros():
             button(c["name"] + ("*" if c.get("alt") else ""), f"sm-{c['id']}") for c in cards if c["level"] == lvl)))
     rows.append(("*", "ask the GM first"))
     out.update({n: f"%{{selected|{target}}}" for n, target in SHEET_ROLLS.items()})
-    out.update(spells(), Defend=defend())
+    out.update(spells(), Defend=defend(), Will=WILL)
     out["Summon"] = WHISPER + template("Summon deck", rows)
     for c in cards:
         name, cel = f"sm-{c['id']}", c.get("celestial")
