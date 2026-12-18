@@ -196,7 +196,8 @@ main > section { display: grid; gap: var(--gap); }
 .page-story { align-items: start; }
 dl.looks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .portrait { margin: 0; }
-.portrait img { display: block; width: 100%; height: auto; max-width: 420px; margin: 0 auto; border: 1.5px solid var(--ink); border-radius: 4px; }
+.portrait a { display: block; }
+.portrait img { display: block; width: 100%; height: auto; margin: 0 auto; border: 1.5px solid var(--ink); border-radius: 4px; }
 .prose p { font-size: var(--t-md); line-height: 1.55; max-width: 68ch; }
 .lines li.dead > * { text-decoration: line-through; color: var(--ink-2); }
 .checklist { margin: 0; padding-left: 1.1em; }
@@ -251,7 +252,7 @@ dl.looks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   main > .page-features, main > .page-gear, main > .page-story, main > .page-notes { display: block !important; }
   .page-features > *, .page-gear > *, .page-story > *, .page-notes > * { margin: 0 0 8px; }
-  .page-story .portrait img { max-width: 220px; }
+  .page-story .portrait img { max-width: 360px; }
   .equipment .lines li { padding: 0; }
 }
 .sp, .spell-level, .box { scroll-margin-top: 64px; }
