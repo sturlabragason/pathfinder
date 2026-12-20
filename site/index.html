@@ -10,7 +10,7 @@
 <link rel="preload" href="fonts/AlegreyaSansSC-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/alegreya.css?v=10">
 <link rel="stylesheet" href="paper.css?v=10">
-<link rel="stylesheet" href="sheet.css?v=22">
+<link rel="stylesheet" href="sheet.css?v=23">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 29 7v9c0 7-6 12-13 14C9 28 3 23 3 16V7z' fill='%23fff' stroke='%23111' stroke-width='2'/%3E%3Ctext x='16' y='21' font-family='serif' font-weight='700' font-size='13' text-anchor='middle'%3E15%3C/text%3E%3C/svg%3E">
@@ -40,6 +40,7 @@
   <a class="tab" href="#character">Character</a>
   <a class="tab" href="#combat">Combat</a>
   <a class="tab" href="#spells">Spells</a>
+  <a class="tab" href="#summons">Summons</a>
   <a class="tab" href="#features">Features</a>
   <a class="tab" href="#gear">Equipment</a>
   <a class="tab" href="#story">Backstory</a>
@@ -318,6 +319,16 @@
 
   <div id="book" class="spell-levels"><p class="empty">Opening the spellbook…</p></div>
   <p class="fine center"><a href="https://sturlabragason.github.io/pathfinder_spells/caladrel_ecthelion/">Caladrel's spell list</a> · <a href="https://sturlabragason.github.io/pathfinder_spells/">Every wizard spell</a></p>
+</section>
+
+<!-- ============ SUMMONS ============ -->
+<section id="s-summons" class="page page-summons" aria-labelledby="h-summons">
+  <h2 id="h-summons" class="visually-hidden">Summons</h2>
+  <div class="spell-tools">
+    <div class="seg" id="summon-levels" role="group" aria-label="Summon Monster spell you cast"></div>
+  </div>
+  <p class="fine">Pick the Summon Monster spell you cast. Summons last <b id="summon-rounds">10</b> rounds with Summoner’s Charm, <b id="summon-pentacles">12</b> with Master of Pentacles, <b id="summon-rod">17</b> with the extend rod (Summon Monster I–III only) and <b id="summon-both">21</b> with both. They appear at the start of your next turn and act at once. The numbers include Augment Summoning and, for animals, the celestial template. “Ask the GM” marks picks from the alternative lists, which need approval. <a href="https://www.d20pfsrd.com/magic/all-spells/s/summon-monster/" rel="noopener">Full summon lists</a></p>
+  <div id="summon-deck" class="deck"></div>
 </section>
 
 <!-- ============ FEATURES ============ -->
@@ -722,7 +733,8 @@
 </footer>
 </div>
 
-<script src="data/sheet.js?v=16" defer></script>
-<script src="sheet.js?v=17" defer></script>
+<script src="data/sheet.js?v=19" defer></script>
+<script src="data/summons.js?v=17" defer></script>
+<script src="sheet.js?v=19" defer></script>
 </body>
 </html>

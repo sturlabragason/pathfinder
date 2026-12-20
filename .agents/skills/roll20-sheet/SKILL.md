@@ -9,7 +9,7 @@ Roll20 is the source of truth for the character. The repo files (`caladrel-ecthe
 
 | Thing | Value |
 |---|---|
-| Campaign | Ruthol, id 9745396; Sturla is a player, not GM (no Mod/API scripts) |
+| Campaign | Ruthol, id 9745396; Sturla is a player, not GM (no Mod/API scripts; see `roll20/PRO.md`) |
 | Character id | `-NFVT-hcPg_9VIgVZFh1` (sheet `pathfinderofficial` v1.303) |
 | Also controlled | Bren Di'Joer `-OJOYPqWN0FjPWFFOJmx` (not this repo's character) |
 | Mirror | `roll20/caladrel-ecthelion.yaml` |

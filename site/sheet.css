@@ -330,3 +330,17 @@ a.slot-chip:hover { background: var(--grey); color: var(--ink); }
 @media (min-width: 720px) { .page-combat { grid-template-columns: repeat(2, minmax(0, 1fr)); } .page-combat > .grey { grid-row: span 2; } }
 @media (min-width: 1100px) { .page-combat { grid-template-columns: repeat(3, minmax(0, 1fr)); } .page-combat > .grey { grid-row: auto; } }
 @media print { main > section.page-combat { display: none !important; } }
+
+/* ---------- summon deck ---------- */
+.page-summons .seg-b:not(:first-child) { border-left: 0; }
+.page-summons .seg-b:not(:first-child):not(:last-child) { border-radius: 0; }
+.deck { display: grid; gap: var(--gap); align-items: start; }
+@media (min-width: 720px) { .deck { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .deck { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.summon { break-inside: avoid; }
+.summon h3 { display: flex; justify-content: space-between; gap: 8px; margin: 0 0 4px; font: 800 var(--t-lg)/1.2 var(--display); }
+.summon .count { white-space: nowrap; }
+.summon p { margin: 0 0 6px; }
+.summon dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; margin: 8px 0; }
+.summon dt { font: 700 var(--t-sm)/1.5 var(--sc); color: var(--ink-2); }
+.summon dd { margin: 0; }

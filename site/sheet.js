@@ -280,6 +280,35 @@
     el.append(h("span", { class: "pip-name" }, p.url ? h("a", { href: p.url, rel: "noopener", text: p.name }) : p.name), ps);
   });
 
+  /* ---------- summon deck ---------- */
+  const ROMAN = ["", "I", "II", "III", "IV"];
+  const LEVELS = [1, 2, 3, 4];
+  const CL = S.caster_level ?? 7;
+  const charm = Math.floor(CL / 2); // Extend Spell does not double Summoner's Charm
+  $("#summon-rounds").textContent = CL + charm;
+  $("#summon-pentacles").textContent = CL + 2 + charm;
+  $("#summon-rod").textContent = 2 * CL + charm;
+  $("#summon-both").textContent = 2 * (CL + 2) + charm;
+  const summonCard = (c, spell) => {
+    const cel = c.celestial, tough = cel && cel.hd >= 5;
+    const number = ["1", "1d3"][spell - c.level] ?? "1d4+1";
+    const row = (k, v) => [h("dt", { text: k }), h("dd", { text: v })];
+    return h("article", { class: "box summon" },
+      h("h3", {}, h("a", { href: c.url, rel: "noopener", text: c.name }), h("span", { class: "count", text: `× ${number}` })),
+      c.alt ? h("p", { class: "unrec", text: "Ask the GM" }) : null,
+      h("p", { text: c.use }),
+      h("ul", { class: "lines plain" }, c.attacks.map((a) => h("li", {},
+        h("b", { text: `${a.count > 1 ? a.count + " × " : ""}${a.name} ${sign(a.atk)}` }), ` ${a.dmg}`, a.note ? h("small", { text: ` (${a.note})` }) : null))),
+      h("dl", {}, row("HP", c.hp), row("AC", c.ac), row("Saves", c.saves), row("Speed", c.speed), row("Senses", c.senses), row("CMB / CMD", `${c.cmb} / ${c.cmd}`), row("Size", c.size)),
+      c.special.map((t) => h("p", { class: "fine", text: t })),
+      cel ? h("p", { class: "fine", text: `Celestial: SR ${cel.sr}, resist acid, cold and electricity ${tough ? 10 : 5}${tough ? ", DR 5/evil" : ""}. Smite evil once, swift action: +${cel.hd} damage against one evil foe.` }) : null);
+  };
+  function drawDeck(spell) {
+    $("#summon-levels").replaceChildren(...LEVELS.map((l) => h("button", { class: "seg-b", type: "button", "aria-pressed": l === spell ? "true" : "false", onclick: () => { drawDeck(l); $$("#summon-levels button")[l - 1].focus(); }, text: ROMAN[l] })));
+    $("#summon-deck").replaceChildren(...(window.SUMMONS || []).filter((c) => c.level <= spell).sort((a, b) => b.level - a.level).map((c) => summonCard(c, spell)));
+  }
+  drawDeck(4);
+
   /* ---------- skills ---------- */
   // [name, total, ranks, ability, flags: c = class skill, t = trained only]
   const SKILLS = S.skills ?? [
